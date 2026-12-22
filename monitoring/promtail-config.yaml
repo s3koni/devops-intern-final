@@ -1,0 +1,50 @@
+server:
+  http_listen_port: 9080
+  grpc_listen_port: 0
+
+positions:
+  filename: /tmp/positions.yaml
+
+clients:
+  - url: http://loki:3100/loki/api/v1/push
+
+scrape_configs:
+  - job_name: nomad-docker
+
+    docker_sd_configs:
+      - host: unix:///var/run/docker.sock
+        refresh_interval: 5s
+
+    relabel_configs:
+      # Collect only containers managed by Nomad.
+      - source_labels:
+          - __meta_docker_container_label_com_hashicorp_nomad_alloc_id
+        regex: ".+"
+        action: keep
+
+      # Extract the Docker container name.
+      - source_labels:
+          - __meta_docker_container_name
+        regex: "/(.*)"
+        target_label: container
+
+      # Identify the Nomad allocation.
+      - source_labels:
+          - __meta_docker_container_label_com_hashicorp_nomad_alloc_id
+        target_label: nomad_alloc_id
+
+      # Add required service labels.
+      - target_label: job
+        replacement: nginx
+
+      - target_label: service
+        replacement: nginx-app
+
+      # Locate the Docker JSON log file.
+      - source_labels:
+          - __meta_docker_container_id
+        target_label: __path__
+        replacement: /var/lib/docker/containers/$1/$1-json.log
+
+    pipeline_stages:
+      - docker: {}
