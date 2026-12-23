@@ -1,4 +1,4 @@
-FROM nginx:1.27-alpine
+FROM alpine:3.21.3
 
 ARG USER_NAME="DevOps Intern"
 ARG ASSESSMENT_DATE="2026-12-22"
@@ -7,7 +7,9 @@ ARG BUILD_SHA="local"
 LABEL org.opencontainers.image.title="DevOps Intern Assessment"
 LABEL org.opencontainers.image.description="Containerised NGINX application"
 
-COPY index.html /usr/share/nginx/html/index.html
+RUN apk add --no-cache nginx=1.26.3-r6
+
+COPY --chown=nginx:nginx index.html /usr/share/nginx/html/index.html
 COPY nginx.conf /etc/nginx/nginx.conf
 
 RUN sed -i \
@@ -17,7 +19,8 @@ RUN sed -i \
     /usr/share/nginx/html/index.html \
     && mkdir -p /tmp/client_temp /tmp/proxy_temp \
        /tmp/fastcgi_temp /tmp/uwsgi_temp /tmp/scgi_temp \
-    && chown -R nginx:nginx /usr/share/nginx/html /tmp
+    && chown -R nginx:nginx /tmp/client_temp /tmp/proxy_temp \
+       /tmp/fastcgi_temp /tmp/uwsgi_temp /tmp/scgi_temp
 
 USER nginx
 
