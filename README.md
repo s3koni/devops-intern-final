@@ -156,7 +156,7 @@ docker rm -f devops-assessment
 
 ## 5. Application
 
-The application is based on the official `nginx:1.27-alpine` image.
+The application uses Alpine Linux 3.21.3 with NGINX 1.26.3-r6 installed from the Alpine package repository.
 
 ### Container configuration
 
