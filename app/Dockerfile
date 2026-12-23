@@ -1,6 +1,6 @@
 FROM alpine:3.21.3
 
-ARG USER_NAME="DevOps Intern"
+ARG USER_NAME="Sunkanmi Sekoni"
 ARG ASSESSMENT_DATE="2026-12-22"
 ARG BUILD_SHA="local"
 

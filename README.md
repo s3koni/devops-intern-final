@@ -177,7 +177,7 @@ The landing page supports the following Docker build arguments:
   -----------------------------------------------------------------------
   Argument                Default                 Purpose
   ----------------------- ----------------------- -----------------------
-  `USER_NAME`             `DevOps Intern`         Name displayed on the
+  `USER_NAME`             `Sunkanmi Sekoni`         Name displayed on the
                                                   page
 
   `ASSESSMENT_DATE`       `2026-12-22`            Assessment date
@@ -191,7 +191,7 @@ To build with explicit values:
 
 ``` bash
 docker build \
-  --build-arg USER_NAME="DevOps Intern" \
+  --build-arg USER_NAME="Sunkanmi Sekoni" \
   --build-arg ASSESSMENT_DATE="2026-12-22" \
   --build-arg BUILD_SHA="local" \
   -t devops-intern-final:local \
